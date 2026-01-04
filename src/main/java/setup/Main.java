@@ -7,13 +7,18 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import static io.github.bonigarcia.wdm.WebDriverManager.chromedriver;
 
 public class Main {
-
-
-  static {
-
-  }
-
+  
+  statuc protected WebDriver driver;
+  
+  static { 
+     chromedriver.setup();
+     var options = new ChromeOptions();
+     options.addArguments("--no-sandbox");
+     driver = new ChromeDriver(options);
+  }  
+  
   public static void main(String[] args) {
-
+     driver.get(url:"https://google.com");
+    
   }
 }
